@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Love Surprise</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;font-family:Georgia,'Times New Roman',serif;color:#64243e;background:radial-gradient(circle at 12% 15%,#fff 0 2px,transparent 3px),radial-gradient(circle at 85% 22%,#fff8 0 3px,transparent 4px),linear-gradient(135deg,#ffd6e3,#f5b8cb 48%,#d9b8ed);background-size:80px 80px,110px 110px,auto}
+.card{width:min(100%,570px);background:#fffafc;border:1px solid #fff;border-radius:28px;padding:clamp(22px,5vw,38px);box-shadow:0 20px 60px #8b315044;text-align:center;position:relative;overflow:hidden}
+.top{font-family:system-ui,sans-serif;font-size:.8rem;letter-spacing:4px;text-transform:uppercase;color:#b34d75}
+h1{font-size:clamp(2.1rem,8vw,3.3rem);line-height:1.05;color:#a83261;margin:15px 0}
+h2{font-size:1.35rem;line-height:1.35;margin:16px 0;color:#79334f}
+p{line-height:1.7;font-size:1.03rem}
+button{font:700 1rem system-ui,sans-serif;cursor:pointer;border:0;border-radius:14px;padding:14px 18px}
+.primary{background:linear-gradient(135deg,#d94d80,#a83261);color:white;box-shadow:0 5px 0 #782343}
+.choices{display:grid;gap:11px;margin-top:20px}
+.choice{background:#fff;border:2px solid #f0c5d4;color:#71304b;text-align:left;box-shadow:0 3px 0 #f0c5d4}
+.choice:hover{background:#fff2f6;border-color:#d94d80}
+.choice:disabled{opacity:.7;cursor:default}
+.note{font: .88rem system-ui,sans-serif;color:#9b6479}
+.hidden{display:none!important}.progress{height:8px;background:#f4dce5;border-radius:99px;overflow:hidden;margin:18px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#d94d80,#eaa3ba);transition:width .3s}
+.feedback{font:700 .98rem system-ui,sans-serif;min-height:48px;margin-top:15px;color:#a83261}
+.signature{font:700 1.3rem system-ui,sans-serif;color:#a83261;margin-top:25px}
+.heart{font-size:2rem;color:#d94d80;letter-spacing:10px}
+.float{position:fixed;bottom:-30px;color:#d94d80;font-size:22px;animation:rise 5s linear forwards;pointer-events:none}
+@keyframes rise{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<main class="card">
+<section id="welcome">
+<div class="heart">♥ ♥ ♥</div><div class="top">A little surprise for my favorite person</div>
+<h1>Hey, my love</h1>
+<h2>Before you read your little New Year surprise...</h2>
+<p>I have three tiny questions for you. Let's see if you remember our little moments together.</p>
+<p class="note">No pressure, baby. But choose carefully. I might be judging your answers.</p>
+<button class="primary" onclick="startQuiz()">Open your surprise</button>
+</section>
+<section id="quiz" class="hidden">
+<div class="heart">♥</div><div class="top">The love quiz</div>
+<p class="note" id="counter">QUESTION 1 OF 3</p><div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="question"></h2><div class="choices" id="choices"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<p class="note">Think carefully, my love.</p>
+</section>
+<section id="finish" class="hidden">
+<div class="heart">♥ ♥ ♥</div><div class="top">You made it to the end</div>
+<h1>Happy New Year, My Love</h1>
+<h2>To more memories, more laughter, and more years together.</h2>
+<p>Thank you for being part of my life and for making ordinary days feel special. I hope this new year brings you happiness, good health, success, and everything your heart has been wishing for.</p>
+<p>No matter what this year brings, I hope we keep choosing each other, supporting each other, and making beautiful memories together.</p>
+<p>You are loved more than this little webpage could ever explain.</p>
+<div class="signature">With all my love,<br>Ekon</div>
+<p class="note">Happy New Year, baby.</p>
+<button class="primary" onclick="location.reload()">Read it again</button>
+</section>
+</main>
+<script>
+const quiz=[
+{q:"Where did we go on our first date?",opts:["A. Takoyakihan","B. Ma'am Amoc","C. BBQ-han","D. Escafe"],answer:1,wrong:"Oops! Wrong place, baby. Are you sure we went on the same date? Try again, detective.",right:"That's right! You remember our first date. My heart remembers it too."},
+{q:"Who is your baby?",opts:["A. Zaic","B. Icza","C. Gon","D. Ekon"],answer:3,wrong:"Wrong! Please check your baby identification card and try again.",right:"Correct! Your baby is right here. That's me."},
+{q:"Do you love me?",opts:["A. Yes","B. Super yes","C. Oo","D. Yes daddy"],answer:3,wrong:"Hmm... suspicious answer. Your application for extra hugs is under review. Try again.",right:"Correct answer! I knew you couldn't resist saying that."}
+];
+let current=0,locked=false;
+function show(id){["welcome","quiz","finish"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id))}
+function startQuiz(){current=0;show("quiz");render()}
+function render(){locked=false;const q=quiz[current];document.getElementById("counter").textContent=`QUESTION ${current+1} OF 3`;document.getElementById("bar").style.width=`${current/3*100}%`;document.getElementById("question").textContent=q.q;document.getElementById("feedback").textContent="";const area=document.getElementById("choices");area.innerHTML="";q.opts.forEach((opt,i)=>{const b=document.createElement("button");b.className="choice";b.textContent=opt;b.onclick=()=>choose(i);area.appendChild(b)})}
+function choose(i){if(locked)return;const q=quiz[current],f=document.getElementById("feedback");if(i!==q.answer){f.textContent=q.wrong;return}locked=true;f.textContent=q.right;document.querySelectorAll(".choice").forEach(b=>b.disabled=true);setTimeout(()=>{current++;if(current<quiz.length)render();else{document.getElementById("bar").style.width="100%";show("finish");celebrate()}},1250)}
+function celebrate(){for(let i=0;i<32;i++){const e=document.createElement("span");e.className="float";e.textContent="♥";e.style.left=Math.random()*100+"vw";e.style.animationDelay=Math.random()*1.8+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),6500)}}
+</script></body></html>
